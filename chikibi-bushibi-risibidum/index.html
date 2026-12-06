@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title>Chikibi Bushibi Risibidum! — FLIPATRON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Share+Tech+Mono&family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+  <style>
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+  padding: 10px 0px 10px 0px;
+}
+.project-heading > a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.project-heading > a img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.project-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+  width: auto !important;
+  white-space: nowrap;
+}
+.project-nav a,
+.project-nav span {
+  text-decoration: none;
+}
+.project-nav .disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+ul {
+  list-style: none;
+  padding-left: 1.2em;
+}
+ul li::before {
+  content: "⬣";
+  margin-right: 0.6em;
+}
+</style>
+
+<div class="section">
+  <div class="project-heading">
+    <a href="/" aria-label="Back to Flipatron home">
+      <span>Flipatron</span>
+    </a>
+    <nav class="project-nav" aria-label="Project navigation">
+      
+      
+        
+      
+        
+      
+        
+      
+        
+          
+          
+          
+            
+            <a href="/clever-cowboys-never-ever-bite-that-cactus/"
+              aria-label="Previous project"
+              title="Clever Cowboys Never Ever Bite That Cactus">
+              &lt;Prev
+            </a>
+          
+          
+            <span class="disabled" aria-disabled="true">Next&gt;</span>
+          
+        
+      
+    </nav>
+  </div>
+</div>
+
+<div class="section">
+  <img style="filter: grayscale(100%); opacity: 0.5;" src="/media/chikibi-bushibi-risibidum/preview.jpg" alt="">
+  <h1>Chikibi Bushibi Risibidum!</h1>
+  
+    <h2>Cast a spell and move your hands to shift vegetation and guide chicks back to their nests.</h2>
+  
+</div>
+
+<div class="showreel">
+    <video controls preload="metadata" poster="/media/project-reel.png">
+      <source src="" type="video/mp4">
+    </video>
+</div>
+
+<div class="section">
+  <p>Cast a spell and move your hands to shift vegetation and guide chicks back to their nests.</p>
+</div>
+
+
+<div class="section">
+  <img src="/media/default.png" alt="">
+  <h1>Shows</h1>
+    <ul>
+    
+      <li>VI Jornadas de Creación Digital y Videojuegos de Navarra <span>(Pamplona,  2026)</li>
+    
+      <li>BCN Game Fest | Glitch Collection <span>(Barcelona,  2026)</li>
+    
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+  <div id="settings" class="section">
+    <a title="Pink" href="javascript: changeMainColor('#AD1457')" style="color:#AD1457;">⬢</a>
+    <a title="Purple" href="javascript: changeMainColor('#6A1B9A')" style="color:#6A1B9A;">⬢</a>
+    <a title="Indigo" href="javascript: changeMainColor('#3F51B5')" style="color:#3F51B5;">⬢</a>
+    <a title="Red" href="javascript: changeMainColor('#C62828')" style="color:#C62828;">⬢</a>
+    <a title="Blue" href="javascript: changeMainColor('#1565C0')" style="color:#1565C0;">⬢</a>
+    <a title="Orange" href="javascript: changeMainColor('#EF6C00')" style="color:#EF6C00;">⬢</a>
+  </div>
+  <script>
+    const root = document.querySelector(':root');
+    window.addEventListener("load", function () {
+      const sections = document.getElementsByClassName("section");
+      const video = document.querySelector("video");
+      if (video) {
+        video.addEventListener("play", () => {
+          document.body.classList.add("body-disabled");
+          for (let i = 0; i < sections.length; i++) sections[i].classList.add("section-disabled");
+        });
+        video.addEventListener("pause", () => {
+          document.body.classList.remove("body-disabled");
+          for (let i = 0; i < sections.length; i++) sections[i].classList.remove("section-disabled");
+        });
+      }
+    });
+    function changeMainColor(color) { root.style.setProperty('--main-color', color); }
+    const apiUrl = "https://flipatron-website-backend.hi-c1f.workers.dev/subscribe";
+    const subscriptionForm = document.getElementById("subscription-form");
+    const subscriptionResponse = document.getElementById("subscription-response");
+    if (subscriptionForm) {
+      subscriptionForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = new URLSearchParams();
+        formData.append("name", subscriptionForm.name.value);
+        formData.append("email", subscriptionForm.email.value);
+        subscriptionResponse.textContent = "Sending data...";
+        fetch(apiUrl, { method: "POST", body: formData.toString(), headers: {"Content-Type": "application/x-www-form-urlencoded"} })
+          .then(response => response.json().then(data => {
+            if (!response.ok) throw new Error(data.message || JSON.stringify(data));
+            return data;
+          }))
+          .then(data => subscriptionResponse.textContent = data.message)
+          .catch(error => subscriptionResponse.textContent = error.message);
+      });
+    }
+  </script>
+</body>
+</html>
