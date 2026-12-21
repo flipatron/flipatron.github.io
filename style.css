@@ -49,6 +49,11 @@ body {
   height: auto;
   overflow: hidden;
   align-self: stretch;
+  transition: filter var(--transition-disabled);
+}
+body.body-disabled .particles-side {
+  filter: brightness(0.25);
+  transition: filter var(--transition-disabled);
 }
 .particles-side canvas {
   position: absolute !important;
