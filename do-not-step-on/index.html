@@ -138,7 +138,7 @@ Will we be able to destroy everything? You bet we will!
           for (let i = 0; i < sections.length; i++) sections[i].classList.remove("section-disabled");
         });
       }
-    });   
+    });
     (async () => {
       await loadSlim(tsParticles);
       const options = {
@@ -178,18 +178,31 @@ Will we be able to destroy everything? You bet we will!
               quantity: 1
             }
           }
-        }       
+        }
       };
-      await Promise.all([
-        tsParticles.load({
-          id: "particles-left",
-          options: options
-        }),
-        tsParticles.load({
-          id: "particles-right",
-          options: options
-        })
-      ]);
+    const [left, right] = await Promise.all([
+      tsParticles.load({
+        id: "particles-left",
+        options: options
+      }),
+      tsParticles.load({
+        id: "particles-right",
+        options: options
+      })
+    ]);
+    const desktopQuery = window.matchMedia("(min-width: 801px)");
+    let resizeTimeout;
+    desktopQuery.addEventListener("change", (event) => {
+      if (event.matches) {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(async () => {
+          await Promise.all([
+            left.refresh(),
+            right.refresh()
+          ]);
+        }, 300);
+      }
+    });
     })();
     function changeMainColor(color) { root.style.setProperty('--main-color', color); }
     const apiUrl = "https://flipatron-website-backend.hi-c1f.workers.dev/subscribe";
