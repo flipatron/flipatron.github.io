@@ -30,6 +30,39 @@ body {
     margin: auto;
   }
 }
+
+/**/
+.content-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 800px)
+    minmax(0, 1fr);
+
+  width: 100%;
+  align-items: stretch;
+}
+.particles-side {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  align-self: stretch;
+}
+.particles-side canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.main-content {
+  min-width: 0;
+  width: 100%;
+}
+/**/
+
 .section {
   width: 100%;
   max-width: var(--max-width);
@@ -158,6 +191,12 @@ input[type=submit] {
 @media screen and (max-width: 800px) {
   body {
 	  font-size: 15px;
+  }
+  .content-layout {
+    display: block;
+  }
+  .particles-side {
+    display: none;
   }
   input {
     font-size: 15px;
